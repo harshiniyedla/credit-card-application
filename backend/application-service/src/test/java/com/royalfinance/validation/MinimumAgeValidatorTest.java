@@ -8,6 +8,7 @@ import java.time.LocalDate;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+
 class MinimumAgeValidatorTest {
 
 	private record Person(@MinimumAge(18) LocalDate born) {
