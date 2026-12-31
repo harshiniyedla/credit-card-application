@@ -1,0 +1,71 @@
+# ${NAME:value} means: use the environment variable NAME, or "value" if it is not set.
+spring:
+  application:
+    name: card-service
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/card}
+    username: ${DB_USERNAME:royal}
+    # No default on purpose: a password never belongs in the code.
+    password: ${DB_PASSWORD:}
+    hikari:
+      maximum-pool-size: 5
+      data-source-properties:
+        # Database errors can quote the refused data, such as a phone number. Keep that out of our log.
+        logServerErrorDetail: false
+
+  jpa:
+    hibernate:
+      # Flyway creates the tables. Hibernate only checks that the Java classes match them.
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+
+  kafka:
+    bootstrap-servers: ${KAFKA_SERVERS:localhost:9092}
+    producer:
+      # Send Java records as JSON.
+      value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
+      properties:
+        # If Kafka is down, give up quickly. The message is sent again later.
+        max.block.ms: 3000
+    consumer:
+      group-id: ${spring.application.name}
+      # A new service first reads the messages that were already waiting.
+      auto-offset-reset: earliest
+      # A message that is not valid JSON is skipped instead of blocking the ones behind it.
+      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      properties:
+        spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JacksonJsonDeserializer
+        spring.json.trusted.packages: com.royalfinance.message
+        # After a crash, a restarted service may read again after 10 seconds instead of 45.
+        session.timeout.ms: 10000
+        heartbeat.interval.ms: 3000
+
+server:
+  port: ${SERVER_PORT:8093}
+  error:
+    # Never send internal details to the browser.
+    include-message: never
+    include-stacktrace: never
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+# Our own settings.
+app:
+  internal:
+    # Accept requests from our gateway only.
+    gateway-only: true
+    secret: ${INTERNAL_SECRET:}
+  security:
+    # Hides the card number and first-time PIN until the customer has seen them once.
+    encryption-key: ${ENCRYPTION_KEY:}
+    # Makes one-way fingerprints of document numbers. Must be the same in application-service and card-service.
+    fingerprint-key: ${FINGERPRINT_KEY:}

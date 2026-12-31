@@ -1,0 +1,6 @@
+# Extra settings for production. Switch on with SPRING_PROFILES_ACTIVE=prod.
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
