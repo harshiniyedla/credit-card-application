@@ -1,0 +1,68 @@
+@import 'tailwindcss';
+
+/* The approved design: every colour and font has one name, used on all pages. */
+@theme {
+  --color-ink: #071f38;
+  --color-navy: #0a2a4a;
+  --color-navy-deep: #061d36;
+  --color-royal: #0f3a9b;
+  --color-teal: #0b7a9e;
+  --color-brand: #f9651a;
+  --color-good: #0c8f59;
+  --color-danger: #a92a3d;
+  --color-mist: #d8e6ff;
+  --color-muted: #40556d;
+  --color-line: #c3d2e6;
+  --color-field: #7f95ae;
+  --color-page: #e9f0fb;
+
+  --font-display: 'Red Hat Display', system-ui, sans-serif;
+  --font-sans: 'Red Hat Text', system-ui, sans-serif;
+
+  --shadow-panel: 0 1px 2px rgb(8 34 64 / 0.04), 0 8px 24px rgb(8 34 64 / 0.05);
+  --shadow-lift: 0 16px 34px rgb(8 34 64 / 0.12);
+  --shadow-brand: 0 1px 0 rgb(255 255 255 / 0.4) inset, 0 8px 18px rgb(249 101 26 / 0.28);
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-white font-sans text-base leading-normal text-ink antialiased; }
+  h1, h2, h3 { @apply font-display font-bold; }
+  button:not(:disabled), summary { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-teal); outline-offset: 2px; }
+}
+
+/* Soft blue and orange light behind the cards */
+@utility bg-haze {
+  background:
+    radial-gradient(520px 420px at 70% 78%, #ffc4a1, transparent 72%),
+    radial-gradient(760px 520px at 88% 8%, #a6c8ff, transparent 72%), #eff5ff;
+}
+@utility bg-haze-hero {
+  background:
+    radial-gradient(620px 460px at 58% 46%, #ffc6a5, transparent 70%),
+    radial-gradient(900px 620px at 84% 20%, #a9caff, transparent 72%), #eff5ff;
+}
+@utility bg-haze-page {
+  background:
+    radial-gradient(760px 420px at 92% 0, #b5d1ff, transparent 74%),
+    radial-gradient(520px 340px at 55% 0, #ffd5bd, transparent 74%), var(--color-page);
+}
+@utility panel {
+  @apply rounded-2xl border border-line bg-white shadow-panel;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateZ(0); }
+  50% { transform: translateZ(16px); }
+}
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgb(249 101 26 / 0.5); }
+  75%, 100% { box-shadow: 0 0 0 12px rgb(249 101 26 / 0); }
+}
+
+/* People who switch off animation in their system settings get a calm page. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, ::before, ::after { animation: none !important; transition: none !important; }
+}
