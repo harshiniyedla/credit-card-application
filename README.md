@@ -2,6 +2,17 @@
 
 Credit card application system. Backend: Java 21, Spring Boot services, Kafka, PostgreSQL, Maven. Frontend: React, TypeScript, Vite, Tailwind CSS. For the demo script and evaluator questions, see [DEMO.md](DEMO.md).
 
+## Team
+
+| Member | Responsible for |
+|---|---|
+| [harshiniyedla](https://github.com/harshiniyedla) | Login and applications |
+| [srivaniremidala-sys](https://github.com/srivaniremidala-sys) | Credit score and approval |
+| [saipraneetha-p](https://github.com/saipraneetha-p) | Card and PIN |
+| [vadlavaishnavii](https://github.com/vadlavaishnavii) | Website and integration |
+
+See [TEAM.md](TEAM.md) for the folders and tasks of each member.
+
 ## The programs
 
 | Program | Port | One job |
