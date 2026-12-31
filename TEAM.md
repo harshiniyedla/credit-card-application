@@ -9,7 +9,7 @@
 
 This table shows who looks after each part. The Git history shows who wrote each change.
 
-`backend/common` belongs to everyone. Ask the team before changing it, because every service uses it.
+`backend/common` belongs to everyone. Ask team before changing it, because every service uses it.
 
 ## How to make a change
 
