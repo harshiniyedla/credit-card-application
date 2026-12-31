@@ -44,7 +44,7 @@ Make one commit for each task, from your own GitHub account. Paths below use `..
    Test: `PinRulesTest` in `card-service`
 2. **Use the same rule on the website.** Change `frontend/src/lib/pinRules.ts` and add 1212 to `frontend/src/test/rules.test.ts`. Do this straight after task 1, so the website and server agree.
    Test: the website tests
-3. **Bigger: test how a card is put together.** Create `CardFactoryTest` with Mockito. Check that the card expires on the last day of a month five years from now, and that a card number already in use is not given out again.
+3. **Bigger: test how a card is put together.** Create `CardFactoryTest` with Mockito. Check that the card expires on the last day of a month five(5) years from now, and that a card number already in use is not given out again.
    Test: `CardFactoryTest` in `card-service`
 
 ## Member 4: website and integration
