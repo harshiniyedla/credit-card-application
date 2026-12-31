@@ -85,7 +85,7 @@ cd frontend; npm test
 
 Build the website for a server with `npm run build`. The result is in `frontend/dist`. The web server must pass `/api` to the gateway.
 
-## Settings for a real server
+## Settings for a real server of the code
 
 Each service needs `DB_URL`, `DB_USERNAME`, `DB_PASSWORD` and `INTERNAL_SECRET` (at least 32 characters, the same for all). The three services behind the gateway also need `KAFKA_SERVERS`. application-service and card-service need `ENCRYPTION_KEY` (can differ) and `FINGERPRINT_KEY` (must be the same in both). Each key is 32 random bytes in Base64, made like this:
 
