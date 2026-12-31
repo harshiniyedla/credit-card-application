@@ -1,0 +1,18 @@
+package com.royalfinance.enums;
+
+/** The things we record in the audit history. */
+public enum AuditAction {
+	CUSTOMER_REGISTERED,
+	LOGIN_SUCCEEDED,
+	LOGIN_FAILED,
+	LOGGED_OUT,
+	APPLICATION_SUBMITTED,
+	PROFILE_UPDATED,
+	APPLICATION_DECIDED,
+	CREDIT_SCORE_CALCULATED,
+	CARD_CREATED,
+	CARD_DETAILS_VIEWED,
+	PIN_SET_UP,
+	PIN_CHANGED,
+	PIN_REFUSED
+}
