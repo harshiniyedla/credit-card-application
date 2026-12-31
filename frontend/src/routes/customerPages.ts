@@ -1,0 +1,10 @@
+/** All pages behind the login. App.tsx downloads this file only when it is needed. */
+export { AppShell } from '@/components/layout/AppShell'
+export { ApplicationPage } from '@/features/application/ApplicationPage'
+export { ApplicationsPage } from '@/features/application/ApplicationsPage'
+export { ApplyPage } from '@/features/application/ApplyPage'
+export { CardPage } from '@/features/card/CardPage'
+export { DashboardPage } from '@/features/dashboard/DashboardPage'
+export { PinChangePage } from '@/features/pin/PinChangePage'
+export { PinSetupPage } from '@/features/pin/PinSetupPage'
+export { ProfilePage } from '@/features/profile/ProfilePage'
