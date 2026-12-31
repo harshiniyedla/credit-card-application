@@ -13,7 +13,7 @@ Credit card application system. Backend: Java 21, Spring Boot services, Kafka, P
 
 See [TEAM.md](TEAM.md) for the folders and tasks of each member.
 
-## The programs
+## The programs of project
 
 | Program | Port | One job |
 |---|---|---|
@@ -27,7 +27,7 @@ See [TEAM.md](TEAM.md) for the folders and tasks of each member.
 
 Other folders in `backend`: `common` (code every service shares), `test-support` (temporary database for tests), `local-runner` (starts everything).
 
-## What happens when a customer applies
+## What happens when a customer applies to the peoject
 
 1. The gateway checks the login and passes the form to application-service.
 2. application-service saves it and sends **application-submitted** to Kafka.
@@ -42,7 +42,7 @@ If Kafka or a service is down, the application stays saved as SUBMITTED and is s
 
 After a sudden stop, the first decision can take a few seconds longer, because Kafka waits up to 10 seconds before a restarted service may read again.
 
-## Run it in VS Code
+## Run it in VS Code git
 
 1. **File > Open Folder** and choose the `royal-finance` folder. If VS Code asks, click **Yes, I trust the authors** and install the recommended extensions.
 2. Press **Ctrl+Shift+B**. The website and the backend start in two terminals.
@@ -67,7 +67,7 @@ To start only the backend, run `backend\start.cmd`.
 
 Data, logs and secrets are in the `.royal-finance` folder in your user folder. The files `encryption.key` and `fingerprint.key` protect document numbers, card numbers and PINs: do not delete or share them.
 
-## Try the API
+## Try the API rest
 
 In Postman, click Import and choose `postman/royal-finance.postman_collection.json`. Run the folders from top to bottom. Each run adds one demo customer to your local database.
 
@@ -85,7 +85,7 @@ cd frontend; npm test
 
 Build the website for a server with `npm run build`. The result is in `frontend/dist`. The web server must pass `/api` to the gateway.
 
-## Settings for a real server of the code
+## Settings for a real server of the code.
 
 Each service needs `DB_URL`, `DB_USERNAME`, `DB_PASSWORD` and `INTERNAL_SECRET` (at least 32 characters, the same for all). The three services behind the gateway also need `KAFKA_SERVERS`. application-service and card-service need `ENCRYPTION_KEY` (can differ) and `FINGERPRINT_KEY` (must be the same in both). Each key is 32 random bytes in Base64, made like this:
 
