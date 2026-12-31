@@ -1,0 +1,48 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Start Royal Finance",
+      "detail": "Website and all services, each in its own terminal",
+      "dependsOn": ["Backend", "Website"],
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Backend",
+      "type": "process",
+      "command": "cmd",
+      "args": ["/c", ".\\start.cmd"],
+      "options": { "cwd": "${workspaceFolder}/backend" },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "panel": "dedicated", "group": "royal" }
+    },
+    {
+      "label": "Website",
+      "type": "process",
+      "command": "cmd",
+      "args": ["/c", ".\\start.cmd"],
+      "options": { "cwd": "${workspaceFolder}/frontend" },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "panel": "dedicated", "group": "royal" }
+    },
+    {
+      "label": "Test backend",
+      "type": "process",
+      "command": "cmd",
+      "args": ["/c", ".\\mvnw.cmd", "test"],
+      "options": { "cwd": "${workspaceFolder}/backend" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Test website",
+      "type": "process",
+      "command": "cmd",
+      "args": ["/c", "npm", "test"],
+      "options": { "cwd": "${workspaceFolder}/frontend" },
+      "problemMatcher": []
+    }
+  ]
+}
