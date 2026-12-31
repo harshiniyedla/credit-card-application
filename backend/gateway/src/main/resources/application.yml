@@ -1,0 +1,78 @@
+# ${NAME:value} means: use the environment variable NAME, or "value" if it is not set.
+spring:
+  application:
+    name: gateway
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/gateway}
+    username: ${DB_USERNAME:royal}
+    # No default on purpose: a password never belongs in the code.
+    password: ${DB_PASSWORD:}
+    hikari:
+      maximum-pool-size: 5
+      data-source-properties:
+        # Database errors can quote the refused data, such as a phone number. Keep that out of our log.
+        logServerErrorDetail: false
+
+  jpa:
+    hibernate:
+      # Flyway creates the tables. Hibernate only checks that the Java classes match them.
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+
+server:
+  port: ${SERVER_PORT:8080}
+  error:
+    # Never send internal details to the browser.
+    include-message: never
+    include-stacktrace: never
+  servlet:
+    session:
+      # Log out automatically after 15 minutes without activity.
+      timeout: 15m
+      # Keep the session ID in the cookie only, never in the address bar.
+      tracking-modes: cookie
+      cookie:
+        name: RF_SESSION
+        # JavaScript cannot read the cookie.
+        http-only: true
+        # Other websites cannot send the cookie with their own POST requests.
+        same-site: lax
+        # false only because local development has no HTTPS. application-prod.yml sets it to true.
+        secure: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+# Our own settings.
+app:
+  cors:
+    # The only website address allowed to call this API from a browser.
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
+  internal:
+    # Shared with the services, so they know a request came from the gateway.
+    secret: ${INTERNAL_SECRET:}
+  services:
+    application: ${APPLICATION_SERVICE_URL:http://localhost:8091}
+    credit-rating: ${CREDIT_RATING_SERVICE_URL:http://localhost:8092}
+    card: ${CARD_SERVICE_URL:http://localhost:8093}
+
+springdoc:
+  swagger-ui:
+    # One documentation page with a list to choose the service.
+    urls:
+      - name: Login (gateway)
+        url: /v3/api-docs
+      - name: Applications
+        url: /docs/applications
+      - name: Credit rating
+        url: /docs/credit-rating
+      - name: Card and PIN
+        url: /docs/card

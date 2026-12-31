@@ -1,0 +1,14 @@
+# Extra settings for production. Switch on with SPRING_PROFILES_ACTIVE=prod.
+server:
+  servlet:
+    session:
+      cookie:
+        # Send the session cookie over HTTPS only.
+        secure: true
+
+# Do not show the API documentation to the public.
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
