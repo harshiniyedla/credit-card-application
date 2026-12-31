@@ -11,7 +11,7 @@ This table shows who looks after each part. The Git history shows who wrote each
 
 `backend/common` belongs to everyone. Ask team before changing it, because every service uses it.
 
-## How to make a change
+## How to make a change a code
 
 1. In VS Code, click **Sync Changes** first, to get the newest code.
 2. Make one small change and run its test.
@@ -29,7 +29,7 @@ Make one commit for each task, from your own GitHub account. Paths below use `..
 3. **Bigger: refuse a password that contains the email name.** For `maya@example.com`, refuse `maya12345`. Change `RegisterRequest` in `gateway`, and add a test.
    Test: `AuthFlowTest` in `gateway`
 
-## Member 2: credit score and approval
+## Member 2: credit score and approval of the project
 
 1. **Test the reasons, not only the scores.** In `ScoreCalculatorTest`, also check the reason text of each rule.
    Test: `ScoreCalculatorTest` in `credit-rating-service`
