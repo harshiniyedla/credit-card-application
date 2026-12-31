@@ -32,9 +32,11 @@ Other folders in `backend`: `common` (code every service shares), `test-support`
 1. The gateway checks the login and passes the form to application-service.
 2. application-service saves it and sends **application-submitted** to Kafka.
 3. credit-rating-service reads it, finds or calculates the score, and sends **credit-score-calculated**.
-4. application-service reads the score and decides: approved with a card type and limit, or documents required.
-5. If approved, it sends **application-approved**, and card-service creates the card and a first-time PIN.
+4. application-service reads the score and approves the application with a card type and limit.
+5. It sends **application-approved**, and card-service creates the card and a first-time PIN.
 6. The customer sees the card number and first-time PIN once, then chooses their own PIN.
+
+**Our own rule:** the problem statement asks for more documents when the score is 50. We give these customers the lowest card, a Visa with a $10,000 limit, so they can finish the journey. To go back, change `DecisionService` and `frontend/src/lib/scorePreview.ts`.
 
 If Kafka or a service is down, the application stays saved as SUBMITTED and is sent again every 30 seconds. An approval that did not reach Kafka is also sent again.
 

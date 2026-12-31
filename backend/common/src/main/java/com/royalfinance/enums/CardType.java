@@ -22,7 +22,7 @@ public enum CardType {
 		return limitUsd;
 	}
 
-	/** Empty when the score gives no card, so documents are needed. */
+	/** Empty when the score has no card of its own. */
 	public static Optional<CardType> forScore(int score) {
 		return Arrays.stream(values()).filter(type -> type.score == score).findFirst();
 	}

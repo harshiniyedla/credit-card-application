@@ -15,6 +15,12 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 public class DecisionService {
 
+	/**
+	 * Our own rule: a score without a card in the table (50) still gets the lowest card.
+	 * The problem statement asks for more documents here instead.
+	 */
+	private static final CardType LOWEST_CARD = CardType.VISA;
+
 	private final ApplicationRepository applications;
 	private final ApplicationEventPublisher events;
 
@@ -33,9 +39,7 @@ public class DecisionService {
 		}
 
 		Application application = waiting.get();
-		CardType.forScore(score).ifPresentOrElse(
-				card -> approve(application, score, reason, card),
-				() -> application.requestDocuments(score, reason));
+		approve(application, score, reason, CardType.forScore(score).orElse(LOWEST_CARD));
 		events.publishEvent(AuditEvent.success(null, AuditAction.APPLICATION_DECIDED, "APPLICATION", applicationId));
 	}
 

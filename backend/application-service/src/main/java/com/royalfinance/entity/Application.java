@@ -148,11 +148,6 @@ public class Application extends BaseEntity {
 		this.creditLimitUsd = card.getLimitUsd();
 	}
 
-	/** The score gives no card: ask for more documents. */
-	public void requestDocuments(int score, String reason) {
-		decide(ApplicationStatus.DOCUMENTS_REQUIRED, score, reason);
-	}
-
 	/** Kafka has the message for card-service, so it does not need to be sent again. */
 	public void markCardRequested() {
 		this.cardRequestedAt = Instant.now();

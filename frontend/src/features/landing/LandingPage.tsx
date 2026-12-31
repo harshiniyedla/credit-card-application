@@ -15,7 +15,7 @@ import type { CardType } from '@/types/api'
 const CARDS: { type: CardType; limit: string; rule: string }[] = [
   { type: 'PLATINUM', limit: '$40,000', rule: 'Salary above $200,000' },
   { type: 'GOLD', limit: '$20,000', rule: 'You hold two or more cards' },
-  { type: 'VISA', limit: '$10,000', rule: 'Salary from $50,000 to $200,000' },
+  { type: 'VISA', limit: '$10,000', rule: 'Salary up to $200,000' },
 ]
 const STEPS: [LucideIcon, string, string][] = [
   [FileText, 'Apply', 'Add your personal, employment and identity details.'],
@@ -30,7 +30,7 @@ const SAFETY: [LucideIcon, string, string][] = [
   [ShieldCheck, 'Recorded changes', 'Every PIN change is saved in an audit history.'],
 ]
 const QUESTIONS = [
-  ['What if my salary is below $50,000?', 'We ask for additional documents before a decision is made, unless you already hold two or more cards.'],
+  ['What if my salary is below $50,000?', 'You still get a Visa card with a $10,000 limit. If you already hold two or more cards, you get a Gold card.'],
   ['I already have a credit score. Is it used?', 'Yes. If we have a score for you, we use it. If not, we work one out from your salary and the cards you hold.'],
   ['What do I need to set my PIN?', 'Your card number, your first-time PIN and the identity document ID from your application.'],
 ]
@@ -98,7 +98,6 @@ function Hero({ start, loggedIn }: { start: string; loggedIn: boolean }) {
                 </span>
               </button>
             ))}
-            <p className="mx-1 mt-1 text-[15px] text-[#354b63]">Below $50,000, we ask for more documents first.</p>
           </div>
         </div>
       </div>

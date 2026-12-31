@@ -22,8 +22,8 @@ export function Hero() {
   }
   if (application.status === 'DOCUMENTS_REQUIRED') {
     return (
-      <Message title="We need more documents" text={`Your score is ${application.creditScore}, so we need additional documents before we can decide. Sending documents is not part of this demonstration.`}>
-        <Button asChild variant="outline"><Link to={`/applications/${application.id}`}>See my application</Link></Button>
+      <Message title="You can get a card now" text="We no longer ask for more documents. Apply again to get your card, then set your PIN.">
+        <Button asChild><Link to="/apply">Apply again <ArrowRight aria-hidden /></Link></Button>
       </Message>
     )
   }

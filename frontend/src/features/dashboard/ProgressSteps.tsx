@@ -53,7 +53,7 @@ function stepsFor(application: Application, card: Card | null): Step[] {
     { name: 'Submitted', note: formatTime(application.submittedAt), done: true },
     { name: 'Scored', note: decided ?? 'Working on it', done: decided !== null },
   ]
-  if (application.status === 'DOCUMENTS_REQUIRED') return [...start, { name: 'Documents', note: 'Needed next', done: false }]
+  if (application.status === 'DOCUMENTS_REQUIRED') return [...start, { name: 'Documents', note: 'Apply again', done: false }]
   return [
     ...start,
     { name: 'Approved', note: decided ?? 'Not yet', done: application.status === 'APPROVED' },

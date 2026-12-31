@@ -28,7 +28,7 @@ For a second customer, use a different email and phone number:
 | 240,000 | 0 | 500, Platinum, $40,000 |
 | any | 2 or more | 300, Gold, $20,000 |
 | 50,000 to 200,000 | 0 or 1 | 150, Visa, $10,000 |
-| below 50,000 | 0 or 1 | 50, documents needed |
+| below 50,000 | 0 or 1 | 50, Visa, $10,000 (our own rule) |
 
 ## If something goes wrong
 
@@ -72,4 +72,6 @@ For a second customer, use a different email and phone number:
 
 **How is it tested?** 108 backend tests (JUnit 5, Mockito, real PostgreSQL and Kafka), 23 website tests and 36 Postman requests.
 
-**What would you add next?** Document upload, a way to replace a lost first-time PIN, HTTPS and a real deployment.
+**Why does a score of 50 get a card?** The problem statement asks for more documents at this point and stops there. We chose to give the lowest card, so every customer can finish the journey. It is one line in `DecisionService`.
+
+**What would you add next?** Document upload and checks for low scores, a way to replace a lost first-time PIN, HTTPS and a real deployment.

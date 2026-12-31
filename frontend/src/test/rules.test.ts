@@ -4,14 +4,14 @@ import { isHardToGuess } from '@/lib/pinRules'
 import { previewScore } from '@/lib/scorePreview'
 import { latestBirthday } from '@/schemas/application'
 
-describe('score preview follows the table in the problem statement', () => {
+describe('score preview gives every customer a card', () => {
   it.each([
     [240_000, 2, 300, 'GOLD', 20_000],
     [10_000, 2, 300, 'GOLD', 20_000],
     [200_001, 1, 500, 'PLATINUM', 40_000],
     [200_000, 0, 150, 'VISA', 10_000],
     [50_000, 0, 150, 'VISA', 10_000],
-    [49_999, 0, 50, null, null],
+    [49_999, 0, 50, 'VISA', 10_000],
   ])('salary %i with %i cards gives %i', (salary, cards, score, card, limit) => {
     expect(previewScore(salary, cards)).toMatchObject({ score, card, limit })
   })

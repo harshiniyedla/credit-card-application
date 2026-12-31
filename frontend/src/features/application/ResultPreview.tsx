@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { FileText } from 'lucide-react'
+import { CreditCard } from 'lucide-react'
 import { BankCard } from '@/components/shared/BankCard'
 import { useAccount } from '@/context/AccountContext'
 import { CARD_NAMES, formatMoney } from '@/lib/format'
@@ -19,13 +19,13 @@ export function ResultPreview({ name, salary, cardsHeld }: { name: string; salar
       <div className="mx-auto my-7 grid aspect-[1.586] w-full max-w-90 place-items-center">
         <AnimatePresence mode="wait">
           <motion.div
-            key={result?.card ?? (result ? 'documents' : 'none')}
+            key={result?.card ?? 'none'}
             className="w-full perspective-[1200px]"
             initial={{ opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} transition={{ duration: 0.25 }}
           >
-            {result?.card
+            {result
               ? <div className="transform-[rotateX(8deg)_rotateY(-12deg)_rotateZ(2deg)]"><BankCard type={result.card} name={name || undefined} /></div>
-              : <NoCard text={result ? 'Additional documents' : 'Your card appears here'} />}
+              : <NoCard />}
           </motion.div>
         </AnimatePresence>
       </div>
@@ -38,9 +38,9 @@ function ResultText({ result }: { result: ScorePreview | null }) {
   if (!result) return <p className="text-lg">Add your salary and the cards you hold to see a preview.</p>
   return (
     <>
-      <p className="font-display text-[28px] leading-tight font-bold tracking-tight">{result.card ? `${CARD_NAMES[result.card]} card` : 'More documents needed'}</p>
+      <p className="font-display text-[28px] leading-tight font-bold tracking-tight">{CARD_NAMES[result.card]} card</p>
       <dl className="my-4 flex gap-10">
-        <div><dt className="text-[#354b63]">Credit limit</dt><dd className="font-display text-2xl font-bold">{result.limit ? formatMoney(result.limit) : 'Not set yet'}</dd></div>
+        <div><dt className="text-[#354b63]">Credit limit</dt><dd className="font-display text-2xl font-bold">{formatMoney(result.limit)}</dd></div>
         <div><dt className="text-[#354b63]">Score</dt><dd className="font-display text-2xl font-bold">{result.score}</dd></div>
       </dl>
       <p>{result.reason}.</p>
@@ -48,10 +48,10 @@ function ResultText({ result }: { result: ScorePreview | null }) {
   )
 }
 
-function NoCard({ text }: { text: string }) {
+function NoCard() {
   return (
     <div className="grid aspect-[1.586] w-full place-items-center rounded-[20px] border-2 border-dashed border-field bg-white/60 text-center font-semibold text-muted">
-      <div><FileText className="mx-auto mb-2 size-9" aria-hidden />{text}</div>
+      <div><CreditCard className="mx-auto mb-2 size-9" aria-hidden />Your card appears here</div>
     </div>
   )
 }

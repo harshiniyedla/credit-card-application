@@ -249,7 +249,7 @@ class ApplicationFlowTest {
 
 	@ParameterizedTest(name = "score {0} gives {1} {2} {3}")
 	@CsvSource({"500, APPROVED, PLATINUM, 40000", "300, APPROVED, GOLD, 20000", "150, APPROVED, VISA, 10000",
-			"50, DOCUMENTS_REQUIRED, , "})
+			"50, APPROVED, VISA, 10000"})
 	@DisplayName("Submitting sends a Kafka message, and the score that comes back decides the application")
 	void decidesFromScore(int score, String status, String card, BigDecimal limit) {
 		long id = json(maya.post(APPLICATIONS, form().toString())).get("id").asLong();
@@ -266,9 +266,7 @@ class ApplicationFlowTest {
 		var decided = json(maya.get(APPLICATIONS + "/" + id));
 		assertThat(decided.get("creditScore").asInt()).isEqualTo(score);
 		assertThat(decided.get("cardType").asString(null)).isEqualTo(card);
-		if (limit != null) {
-			assertThat(decided.get("creditLimit").decimalValue()).isEqualByComparingTo(limit);
-		}
+		assertThat(decided.get("creditLimit").decimalValue()).isEqualByComparingTo(limit);
 	}
 
 	@Test

@@ -106,5 +106,5 @@ const lowerFirst = (text: string) => text.charAt(0).toLowerCase() + text.slice(1
 
 function scoreNote(score: number) {
   if (score === 500) return 'Top score band'
-  return score === 50 ? 'Documents are needed' : 'Out of 500'
+  return score === 50 ? 'Lowest score band' : 'Out of 500'
 }

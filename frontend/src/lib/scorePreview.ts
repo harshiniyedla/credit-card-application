@@ -1,12 +1,13 @@
 import type { CardType } from '@/types/api'
 
-export interface ScorePreview { score: number; card: CardType | null; limit: number | null; reason: string }
+export interface ScorePreview { score: number; card: CardType; limit: number; reason: string }
 
 /** Which card each score gives. The same table as in the backend. */
 const RESULTS: Record<number, { card: CardType; limit: number }> = {
   500: { card: 'PLATINUM', limit: 40_000 },
   300: { card: 'GOLD', limit: 20_000 },
   150: { card: 'VISA', limit: 10_000 },
+  50: { card: 'VISA', limit: 10_000 },
 }
 
 /** Only a preview while typing. The real score and decision always come from the server. */
@@ -18,6 +19,5 @@ export function previewScore(salary: number, cardsHeld: number): ScorePreview {
 }
 
 export function resultFor(score: number, reason: string): ScorePreview {
-  const result = RESULTS[score]
-  return { score, reason, card: result?.card ?? null, limit: result?.limit ?? null }
+  return { score, reason, ...RESULTS[score] }
 }

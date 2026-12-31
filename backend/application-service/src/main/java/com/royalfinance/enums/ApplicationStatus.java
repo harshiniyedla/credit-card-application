@@ -4,5 +4,6 @@ package com.royalfinance.enums;
 public enum ApplicationStatus {
 	SUBMITTED,
 	APPROVED,
+	/** Only on older applications. New ones always get a card. These customers may apply again. */
 	DOCUMENTS_REQUIRED
 }
